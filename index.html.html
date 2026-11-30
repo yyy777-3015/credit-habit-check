@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3157a5">
+<title>나의 신용 습관 진단하기</title>
+<style>
+:root{--navy:#203b73;--blue:#3868c8;--pale:#eef3ff;--ink:#202a3b;--muted:#68758a;--line:#e4e9f1;--bg:#f5f7fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 56px}
+.hero{background:linear-gradient(135deg,#203b73,#4778d4);color:white;padding:30px 26px;border-radius:24px;box-shadow:0 12px 30px #203b7320}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;opacity:.8}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.25;margin:10px 0}
+.hero p{margin:10px 0 0;color:#e7edff}
+.pill{display:inline-block;background:#ffffff20;border:1px solid #ffffff40;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px;box-shadow:0 5px 18px #203b7308}
+.intro{display:flex;gap:12px;align-items:flex-start}
+.intro .symbol{font-size:25px}
+h2{font-size:19px;margin:0 0 8px}
+.small{font-size:13px;color:var(--muted);margin:0}
+.progress-head{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:750;margin:20px 0 9px}
+.track{height:9px;background:#edf0f5;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:var(--blue);border-radius:20px;transition:width .2s}
+.question{padding:18px 0;border-bottom:1px solid var(--line)}
+.question:last-child{border-bottom:0;padding-bottom:2px}
+.qtop{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:30px;height:30px;border-radius:10px;background:var(--pale);color:var(--blue);font-weight:800;display:grid;place-items:center;font-size:13px}
+.qtext{font-weight:700;padding-top:3px}
+.choices{display:flex;gap:9px;margin:13px 0 0 42px}
+.choice{border:1.5px solid #dce3ee;background:white;color:#48556b;border-radius:12px;padding:9px 22px;min-width:94px;font-weight:750;font-size:14px;cursor:pointer}
+.choice:hover{border-color:#8ba7e5}
+.choice[aria-pressed="true"]{background:var(--pale);border-color:var(--blue);color:var(--blue)}
+button:focus-visible{outline:3px solid #f2bd4b;outline-offset:2px}
+.actions{display:flex;gap:10px;margin-top:20px}
+.primary,.secondary{border:0;border-radius:13px;padding:14px 18px;font-weight:800;font-size:15px;cursor:pointer}
+.primary{background:var(--blue);color:white;flex:1}
+.primary:disabled{background:#b8c3d8;cursor:not-allowed}
+.secondary{background:#eef1f6;color:#4b5870}
+.error{color:#b33b3b;font-size:13px;margin:10px 0 0;display:none}
+.result{display:none}
+.result.show{display:block}
+.result-top{text-align:center;padding:12px 0 18px}
+.level{display:inline-block;padding:6px 14px;border-radius:99px;font-weight:850;font-size:13px}
+.score{font-size:46px;line-height:1.2;font-weight:900;margin:12px 0 5px;letter-spacing:-2px}
+.score span{font-size:16px;color:var(--muted);letter-spacing:0;font-weight:600}
+.result-bar{height:12px;background:#edf0f5;border-radius:99px;overflow:hidden;margin:18px 0}
+.result-fill{height:100%;border-radius:99px}
+.result-copy{background:#f7f9fc;border-radius:14px;padding:16px;margin-top:14px}
+.result-copy h3{margin:0 0 6px;font-size:17px}
+.result-copy p{margin:0;color:#4f5c70;font-size:14px}
+.todo{margin-top:18px}
+.todo ul{padding-left:20px;margin:8px 0 0}
+.todo li{margin:7px 0;font-size:14px}
+.good{color:#16835b}.mid{color:#a66b00}.low{color:#b84747}
+.disclaimer{font-size:12px;color:#778195;background:#f5f7fa;border-radius:12px;padding:12px;margin-top:18px}
+.hidden{display:none}
+footer{text-align:center;color:#8791a2;font-size:12px;margin-top:22px}
+@media(max-width:520px){.wrap{padding:16px 12px 38px}.hero{padding:24px 20px;border-radius:19px}.panel{padding:18px 15px}.choices{margin-left:42px}.choice{flex:1;min-width:0}.actions{flex-direction:column}.secondary{width:100%}}
+@media print{body{background:white}.wrap{max-width:100%;padding:0}.hero{box-shadow:none}.actions{display:none}.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <span class="pill">금융교육 디지털 체험</span>
+    <div class="eyebrow" style="margin-top:17px">MY FINANCIAL HABITS</div>
+    <h1>나의 신용 습관은?</h1>
+    <p>작은 금융 습관이 미래의 신용을 만들어 가요.<br>10가지 질문에 솔직하게 답해 보세요!</p>
+  </header>
+
+  <section class="panel" id="quizPanel">
+    <div class="intro">
+      <div class="symbol">📝</div>
+      <div><h2>나의 금융생활 습관 점검하기</h2>
+      <p class="small">각 문항을 읽고 나에게 해당하면 ‘예’, 해당하지 않으면 ‘아니오’를 선택하세요. 모든 문항에 답하면 결과를 확인할 수 있어요.</p></div>
+    </div>
+    <div class="progress-head"><span>진행 상황</span><span id="progressText">0 / 10 완료</span></div>
+    <div class="track"><div class="bar" id="progressBar"></div></div>
+    <div id="questions"></div>
+    <div class="actions">
+      <button class="primary" id="resultBtn" disabled>나의 결과 확인하기</button>
+      <button class="secondary" id="resetBtn" type="button">다시 시작</button>
+    </div>
+    <p class="error" id="error" role="alert">아직 답하지 않은 문항이 있어요. 10개 문항을 모두 선택해 주세요.</p>
+  </section>
+
+  <section class="panel result" id="resultPanel" aria-live="polite">
+    <div class="result-top">
+      <div class="small">나의 신용 습관 진단 결과</div>
+      <div id="levelBadge" class="level"></div>
+      <div class="score"><span id="scoreNumber">0</span><span> / 100점</span></div>
+      <div class="small" id="scoreLabel"></div>
+    </div>
+    <div class="result-bar"><div class="result-fill" id="resultFill"></div></div>
+    <div class="result-copy"><h3 id="resultTitle"></h3><p id="resultDescription"></p></div>
+    <div class="todo">
+      <h2>다음에 실천해 볼 습관</h2>
+      <p class="small">‘아니오’를 선택한 항목을 확인하고, 작은 것부터 하나씩 실천해 보세요.</p>
+      <ul id="improveList"></ul>
+    </div>
+    <div class="disclaimer">※ 이 활동은 금융교육을 위한 가상 습관 진단입니다. 실제 신용점수를 계산하거나 개인의 신용도를 평가하는 서비스가 아닙니다. 용돈 관리·개인정보 보호 등의 습관이 모두 신용점수에 직접 반영되는 것은 아니며, 책임 있는 금융생활을 연습하기 위한 활동입니다.</div>
+    <div class="actions">
+      <button class="primary" id="againBtn">다시 진단하기</button>
+      <button class="secondary" id="printBtn">결과 인쇄하기</button>
+    </div>
+  </section>
+  <footer>나의 신용 습관은? · 금융교육 체험 콘텐츠</footer>
+</main>
+<script>
+const items = [
+"용돈을 받으면 사용 계획을 세운다.",
+"필요한 물건과 사고 싶은 물건을 구분한다.",
+"친구에게 돈을 빌렸다면 약속한 날짜에 갚는다.",
+"친구에게 돈을 빌릴 때 갚을 수 있는지 먼저 생각한다.",
+"온라인 결제나 구매 전에 가격과 조건을 확인한다.",
+"부모님이나 다른 사람의 결제수단을 허락 없이 사용하지 않는다.",
+"물건을 살 때 충동적으로 구매하지 않고 한 번 더 생각한다.",
+"돈을 빌리거나 할부로 구매하면 갚아야 할 의무가 있다는 것을 알고 있다.",
+"개인정보와 결제 비밀번호를 안전하게 관리한다.",
+"돈과 관련한 약속이나 책임을 가볍게 여기지 않는다."
+];
+const answers = Array(items.length).fill(null);
+const questionsEl = document.getElementById("questions");
+items.forEach((item,i)=>{
+  const row=document.createElement("div"); row.className="question";
+  const top=document.createElement("div"); top.className="qtop";
+  const num=document.createElement("span"); num.className="num"; num.textContent=String(i+1).padStart(2,"0");
+  const q=document.createElement("div"); q.className="qtext"; q.textContent=item;
+  top.append(num,q); row.append(top);
+  const choices=document.createElement("div"); choices.className="choices";
+  ["예","아니오"].forEach(value=>{
+    const btn=document.createElement("button"); btn.type="button"; btn.className="choice"; btn.textContent=value;
+    btn.setAttribute("aria-pressed","false");
+    btn.addEventListener("click",()=>{
+      answers[i]=value;
+      [...choices.children].forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===value)));
+      updateProgress();
+      document.getElementById("error").style.display="none";
+      document.getElementById("resultPanel").classList.remove("show");
+    });
+    choices.append(btn);
+  });
+  row.append(choices); questionsEl.append(row);
+});
+function updateProgress(){
+  const count=answers.filter(v=>v!==null).length;
+  document.getElementById("progressText").textContent=`${count} / 10 완료`;
+  document.getElementById("progressBar").style.width=`${count*10}%`;
+  document.getElementById("resultBtn").disabled=count!==10;
+}
+function showResult(){
+  if(answers.some(v=>v===null)){document.getElementById("error").style.display="block";return;}
+  const score=answers.filter(v=>v==="예").length*10;
+  let level,title,desc,color,bg;
+  if(score>=80){level="상 · 좋은 신용 습관";title="좋은 금융 습관을 가지고 있어요!";desc="돈과 관련된 약속과 책임을 중요하게 생각하고 있어요. 지금의 습관을 유지하고 꾸준히 실천해 보세요.";color="#16835b";bg="#e8f6ef";}
+  else if(score>=50){level="중 · 신용 습관 형성 중";title="신용 습관을 만들어 가고 있어요!";desc="잘 실천하고 있는 습관과 개선할 습관이 함께 있어요. 부족한 항목을 하나씩 실천해 보세요.";color="#a66b00";bg="#fff4dc";}
+  else{level="하 · 신용 습관 개선 필요";title="지금부터 하나씩 시작해 봐요!";desc="신용 관리의 출발은 작은 약속을 지키는 것부터예요. 오늘부터 실천할 수 있는 한 가지를 정해 보세요.";color="#b84747";bg="#ffeded";}
+  document.getElementById("levelBadge").textContent=level;
+  document.getElementById("levelBadge").style.color=color;
+  document.getElementById("levelBadge").style.background=bg;
+  document.getElementById("scoreNumber").textContent=score;
+  document.getElementById("scoreLabel").textContent=score>=80?"80~100점":score>=50?"50~70점":"0~40점";
+  document.getElementById("resultTitle").textContent=title;
+  document.getElementById("resultDescription").textContent=desc;
+  document.getElementById("resultFill").style.width=score+"%";
+  document.getElementById("resultFill").style.background=color;
+  const list=document.getElementById("improveList");list.replaceChildren();
+  const missed=items.filter((_,i)=>answers[i]==="아니오");
+  if(!missed.length){const li=document.createElement("li");li.textContent="모든 항목에 ‘예’를 선택했어요. 좋은 습관을 꾸준히 이어가 보세요!";list.append(li);}
+  else missed.forEach(t=>{const li=document.createElement("li");li.textContent=t;list.append(li);});
+  document.getElementById("resultPanel").classList.add("show");
+  document.getElementById("resultPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function resetQuiz(){
+  answers.fill(null);
+  document.querySelectorAll(".choices").forEach(group=>group.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false")));
+  document.getElementById("resultPanel").classList.remove("show");
+  document.getElementById("error").style.display="none";
+  updateProgress();
+  document.getElementById("quizPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("resultBtn").addEventListener("click",showResult);
+document.getElementById("resetBtn").addEventListener("click",resetQuiz);
+document.getElementById("againBtn").addEventListener("click",resetQuiz);
+document.getElementById("printBtn").addEventListener("click",()=>window.print());
+</script>
+</body>
+</html>
